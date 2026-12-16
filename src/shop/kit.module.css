@@ -1,0 +1,90 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  padding: 16px;
+  padding-bottom: calc(16px + env(safe-area-inset-bottom));
+  background: rgba(28, 22, 18, 0.42);
+}
+
+.overlay[data-variant='sheet'],
+.overlay[data-variant='quiet'],
+.overlay[data-variant='warm'] {
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.overlay[data-variant='dialog'] {
+  align-items: center;
+  justify-content: center;
+}
+
+.panel {
+  width: min(460px, 100%);
+  padding: 24px 22px 20px;
+  background: var(--paper, #fff);
+  color: var(--ink, #241c19);
+  font-family: var(--sans, inherit);
+  box-shadow: 0 24px 60px rgba(30, 20, 16, 0.18);
+}
+
+.overlay[data-variant='sheet'] .panel {
+  border-radius: 24px 24px 12px 12px;
+}
+
+.overlay[data-variant='dialog'] .panel {
+  border-radius: 10px;
+}
+
+.overlay[data-variant='quiet'] .panel {
+  width: min(520px, 100%);
+  border-radius: 2px;
+  box-shadow: none;
+  border: 1px solid var(--line, #ddd);
+}
+
+.overlay[data-variant='warm'] .panel {
+  border-radius: 28px;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted, #776);
+}
+
+.panel h2 {
+  margin: 8px 0 10px;
+  font-family: var(--display, var(--serif, inherit));
+  font-weight: 500;
+  font-size: 32px;
+  line-height: 1.05;
+}
+
+.copy {
+  color: var(--muted, #665);
+  line-height: 1.5;
+  font-size: 15px;
+}
+
+.confirm,
+.ghost {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 48px;
+  margin-top: 14px;
+}
+
+.confirm {
+  background: var(--accent, #333);
+  color: var(--accent-ink, #fff);
+  border-radius: var(--btn-radius, 999px);
+}
+
+.ghost {
+  color: var(--ink, #241c19);
+}
